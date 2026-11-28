@@ -1,0 +1,1 @@
+{"description":"An interactive anime-style 3D luxury villa visualization built with Three.js.","devDependencies":{"three":"^0.170.0","typescript":"^5.6.0","vite":"^5.4.0"},"name":"villa-3d-showcase","private":true,"scripts":{"build":"node scripts/build.mjs","dev":"vite","preview":"vite preview --port 4173"},"type":"module","version":"1.0.0"}
