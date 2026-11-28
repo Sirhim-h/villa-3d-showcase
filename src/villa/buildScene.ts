@@ -85,7 +85,8 @@ function buildBase(kit: Kit, mats: Materials) {
   for (let i = 0; i < 8; i++) {
     kit.box(mats.pave, 2.2, 0.08, 2.2, -5, 0.06, 8 + i * 2.3, undefined, { cast: false });
   }
-  kit.box(mats.pave, 16, 0.08, 28, 34, 0.05, 6, undefined, { cast: false });
+  kit.box(mats.pave, 16, 0.08, 28, 34, 0.16, 6, undefined, { cast: false });
+  kit.box(mats.pave, 34, 0.12, 20, 1, 0.2, 6, undefined, { cast: false });
 }
 
 function wallX(kit: Kit, mat: THREE.Material, x: number, z0: number, z1: number, y0: number, y1: number, parent: THREE.Object3D, t = 0.26) {
@@ -161,7 +162,8 @@ function buildVilla(
   kit.box(mats.metalDark, 24.4, 0.07, 0.08, -0.2, YW + 0.06, 7.68, shell);
   kit.box(mats.metalDark, 15.4, 0.07, 0.08, 3.4, F2 + 0.02, 3.55, shell);
 
-  const frontGlass = curtain(kit, mats, cutFront, -3.15, 8.2, YW + 0.08, YW + GF - 0.05, 7.48, 7);
+  const frontGlass = curtain(kit, mats, cutFront, -3.15, 8.2, YW + 0.08, YW + GF - 0.05, 7.48, 6);
+  kit.box(mats.metalDark, 11.5, 0.16, 0.24, 2.5, YW + 2.2, 7.48, cutFront);
   frontGlass.traverse((o: THREE.Object3D) => {
     o.userData.zone = "living";
   });
@@ -439,25 +441,26 @@ function buildGarden(
   const garden = kit.group(0, 0, 0);
   zones.garden = garden;
   const spots: [number, number, number, number][] = [
-    [-42, -8, 0, 1.35],
+    [-42, -8, 1, 1.35],
     [-40, 22, 1, 1.55],
     [-18, 30, 2, 1.15],
-    [8, 34, 0, 1.4],
-    [22, 30, 1, 1.05],
-    [44, 24, 0, 1.25],
-    [46, -14, 1, 1.5],
-    [42, -34, 2, 1.1],
+    [8, 34, 1, 1.4],
+    [22, 30, 0, 1.05],
+    [44, 24, 1, 1.25],
+    [46, -14, 2, 1.5],
+    [42, -34, 1, 1.1],
     [-8, -28, 0, 1.2],
     [-40, -34, 1, 1.3],
     [14, -30, 2, 1],
-    [-24, 18, 0, 0.9],
+    [-24, 18, 1, 0.9],
   ];
   spots.forEach((s) => tree(kit, mats, garden, s[0], s[1], s[2], s[3]));
 
-  kit.box(mats.leafC, 1.1, 1.15, 36, -46, 0.6, 0, garden);
-  kit.box(mats.leafC, 1.1, 1.15, 30, 46, 0.6, -8, garden);
-  kit.box(mats.leafA, 28, 0.9, 1.0, -20, 0.5, 40, garden);
-  kit.box(mats.leafB, 22, 0.9, 1.0, 24, 0.5, 40, garden);
+  kit.box(mats.leafC, 0.9, 0.7, 8, -46, 0.38, -12, garden);
+  kit.box(mats.leafC, 0.9, 0.7, 8, -46, 0.38, 8, garden);
+  kit.box(mats.leafC, 0.9, 0.7, 7, 46, 0.38, -16, garden);
+  kit.box(mats.leafA, 8, 0.65, 0.85, -28, 0.36, 42, garden);
+  kit.box(mats.leafB, 7, 0.65, 0.85, 18, 0.36, 42, garden);
 
   const bed = kit.group(-12, 0, 22, garden);
   kit.box(mats.woodDark, 8.4, 0.4, 3.2, 0, 0.2, 0, bed);

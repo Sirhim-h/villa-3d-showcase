@@ -22,8 +22,8 @@ export const ZONES: Record<string, ZoneInfo> = {
       ["建筑", "两层 · 悬挑屋面"],
       ["庭院", "泳池 / 球场 / 花园 / BBQ"],
     ],
-    cam: [46, 28, 48],
-    tgt: [0, 3.2, -2],
+    cam: [32, 16, 34],
+    tgt: [1, 4.2, -1],
   },
   floor1: {
     id: "floor1",
@@ -245,8 +245,8 @@ export const ZONES: Record<string, ZoneInfo> = {
     title: "正面",
     desc: "南立面：门廊、石材翼和玻璃客厅。",
     specs: [["观察", "入口与玻璃"]],
-    cam: [0, 8, 36],
-    tgt: [0, 4, -2],
+    cam: [1, 6.2, 26],
+    tgt: [1, 4.4, -2],
   },
   "view-back": {
     id: "view-back",

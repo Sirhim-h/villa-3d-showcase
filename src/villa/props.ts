@@ -16,8 +16,8 @@ export function addWindow(
   h: number,
   mullions = 1,
 ) {
-  const ft = 0.07;
-  const depth = 0.08;
+  const ft = 0.16;
+  const depth = 0.22;
   const alongX = face === "pz" || face === "nz";
   const frame = (ww: number, hh: number, dd: number, px: number, py: number, pz: number) =>
     kit.box(mats.metalDark, ww, hh, dd, px, py, pz, parent, { cast: true });
@@ -31,7 +31,7 @@ export function addWindow(
     const glass = kit.box(mats.glass, gw, gh, 0.02, x, y, z, parent, { cast: false });
     glass.userData.glass = true;
     for (let i = 1; i < mullions; i++) {
-      frame(0.04, gh, depth, x - gw / 2 + (gw * i) / mullions, y, z);
+      frame(0.08, gh, depth, x - gw / 2 + (gw * i) / mullions, y, z);
     }
     const sillOut = face === "pz" ? 0.06 : -0.06;
     kit.box(mats.stone, w + 0.12, 0.05, 0.14, x, y - h / 2, z + sillOut, parent);
@@ -63,16 +63,16 @@ export function curtain(
   const h = y1 - y0;
   const cx = (x0 + x1) / 2;
   const cy = (y0 + y1) / 2;
-  kit.box(mats.metalDark, w, 0.08, 0.1, cx, y1 - 0.04, z, g);
-  kit.box(mats.metalDark, w, 0.08, 0.1, cx, y0 + 0.04, z, g);
+  kit.box(mats.metalDark, w, 0.16, 0.22, cx, y1 - 0.08, z, g);
+  kit.box(mats.metalDark, w, 0.16, 0.22, cx, y0 + 0.08, z, g);
   const bay = w / bays;
   for (let i = 0; i < bays; i++) {
     const bx = x0 + bay * (i + 0.5);
-    kit.box(mats.glass, bay - 0.08, h - 0.16, 0.03, bx, cy, z, g, { cast: false });
-    if (i > 0) kit.box(mats.metalDark, 0.06, h, 0.1, x0 + bay * i, cy, z, g);
+    kit.box(mats.glass, bay - 0.16, h - 0.32, 0.04, bx, cy, z, g, { cast: false });
+    if (i > 0) kit.box(mats.metalDark, 0.14, h, 0.22, x0 + bay * i, cy, z, g);
   }
-  kit.box(mats.metalDark, 0.06, h, 0.1, x0, cy, z, g);
-  kit.box(mats.metalDark, 0.06, h, 0.1, x1, cy, z, g);
+  kit.box(mats.metalDark, 0.14, h, 0.22, x0, cy, z, g);
+  kit.box(mats.metalDark, 0.14, h, 0.22, x1, cy, z, g);
   return g;
 }
 
@@ -289,11 +289,12 @@ export function tree(kit: Kit, mats: Materials, parent: THREE.Object3D, x: numbe
     kit.sph(leaf, 0.8, 0.75, 2.7, 0.25, g, 1.15);
     kit.sph(leaf, 0.7, -0.6, 2.85, -0.2, g, 1.1);
   } else {
-    kit.sph(mats.leafC, 1.05, 0, 2.4, 0, g, 0.5);
-    kit.sph(leaf, 1.4, 0, 3.25, 0, g, 0.8);
-    kit.sph(leaf, 0.95, -0.9, 2.75, 0.4, g, 0.78);
-    kit.sph(leaf, 0.85, 0.85, 2.9, -0.3, g, 0.76);
-    kit.sph(leaf, 0.55, 0.25, 4.15, 0.25, g, 0.75);
+    kit.sph(mats.leafC, 1.15, 0, 2.15, 0, g, 0.42);
+    kit.sph(leaf, 1.55, 0.1, 3.05, 0.05, g, 0.62);
+    kit.sph(leaf, 1.05, -1.05, 2.7, 0.45, g, 0.7);
+    kit.sph(leaf, 0.95, 1.0, 2.85, -0.4, g, 0.66);
+    kit.sph(leaf, 0.7, 0.35, 3.7, 0.55, g, 0.58);
+    kit.sph(leaf, 0.55, -0.4, 3.55, -0.35, g, 0.6);
   }
   return g;
 }

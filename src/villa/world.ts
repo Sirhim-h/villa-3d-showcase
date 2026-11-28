@@ -120,9 +120,9 @@ export class VillaWorld {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     this.camera = new THREE.PerspectiveCamera(40, 1, 0.15, 400);
-    this.camera.position.set(46, 28, 48);
+    this.camera.position.set(32, 16, 34);
     this.controls = new OrbitControls(this.camera, canvas);
-    this.controls.target.set(0, 3.2, -2);
+    this.controls.target.set(1, 4.2, -1);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
     this.controls.minDistance = 6;
@@ -177,6 +177,9 @@ export class VillaWorld {
     this.sun.shadow.bias = -0.0004;
     this.sun.shadow.normalBias = 0.04;
     this.scene.add(this.sun);
+    const fill = new THREE.DirectionalLight("#d5e2f0", 0.7);
+    fill.position.set(-28, 18, -16);
+    this.scene.add(fill);
 
     const mats = createMaterials();
     this.built = buildScene(this.scene, mats);

@@ -98,7 +98,21 @@ export function createMaterials() {
   });
   const concreteN = normalFromHeight((g, s) => noise(g, s, "#888", "#aaa", 48), 1.4);
 
-  const stoneMap = canvasTex(256, (g, s) => noise(g, s, "#4a4742", "#6a655c", 18));
+  const stoneMap = canvasTex(256, (g, s) => {
+    g.fillStyle = "#6a645c";
+    g.fillRect(0, 0, s, s);
+    const cols = 2;
+    const rows = 4;
+    const gw = 7;
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const ox = (y % 2) * (s / cols / 2);
+        const shade = 62 + ((x * 3 + y * 5) % 5) * 8;
+        g.fillStyle = `rgb(${shade},${shade - 4},${shade - 8})`;
+        g.fillRect(ox + x * (s / cols) + gw, y * (s / rows) + gw, s / cols - gw * 2, s / rows - gw * 2);
+      }
+    }
+  });
   const stoneN = normalFromHeight((g, s) => noise(g, s, "#666", "#999", 18), 2.8);
 
   const woodMap = canvasTex(256, (g, s) => {
@@ -161,13 +175,12 @@ export function createMaterials() {
     emissiveIntensity: 0.15,
   });
   const glass = new THREE.MeshPhysicalMaterial({
-    color: "#d5e4e6",
-    roughness: 0.05,
-    metalness: 0,
-    transmission: 0,
+    color: "#b7c9ce",
+    roughness: 0.04,
+    metalness: 0.08,
     transparent: true,
-    opacity: 0.34,
-    envMapIntensity: 1.35,
+    opacity: 0.22,
+    envMapIntensity: 2.1,
     side: THREE.DoubleSide,
   });
   const glassDark = new THREE.MeshPhysicalMaterial({
